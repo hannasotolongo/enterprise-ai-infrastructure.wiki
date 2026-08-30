@@ -28,15 +28,15 @@ GitHub Actions provides automated testing and Docker build validation for change
 
 Detailed documentation is organized into the following sections:
 
-- **Architecture** — system components and data flow
-- **Model Training & MLflow** — training pipeline and experiment tracking
-- **Inference API** — model serving and API endpoints
-- **Docker & Kubernetes** — containerization and workload orchestration
-- **Monitoring & Prometheus** — inference metrics and observability
-- **Testing & CI** — automated testing and GitHub Actions
-- **Infrastructure as Code** — Terraform-based AWS infrastructure configuration
-- **Performance Benchmarking** — local inference benchmark methodology and results
-- **Development Guide** — running and testing the platform locally
+- **Architecture** system components and data flow
+- **Model Training & MLflow** training pipeline and experiment tracking
+- **Inference API**  model serving and API endpoints
+- **Docker & Kubernetes** containerization and workload orchestration
+- **Monitoring & Prometheus** inference metrics and observability
+- **Testing & CI** automated testing and GitHub Actions
+- **Infrastructure as Code** Terraform-based AWS infrastructure configuration
+- **Performance Benchmarking** local inference benchmark methodology and results
+- **Development Guide** running and testing the platform locally
 
 ## Current Implementation
 
