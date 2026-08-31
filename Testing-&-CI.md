@@ -1,59 +1,82 @@
-# Testing & Continuous Integration
+# Testing & CI
 
-The project uses pytest and GitHub Actions to automatically validate application behavior and container builds.
+## Overview
+
+The project uses pytest for automated API testing and GitHub Actions for continuous integration and container publishing.
+
+Tests validate the inference service before updated container images are published.
 
 ## Automated Testing
 
-API tests are located in:
+The test suite is located in:
 
 `tests/test_api.py`
 
-The test suite validates core inference-service behavior, including:
+The suite currently includes seven tests covering:
 
-- Health endpoint availability
-- Prediction requests
-- Prediction response types
-- Invalid request handling
-- Runtime metrics
+- service health
+- prediction requests
+- prediction response types
+- malformed input
+- incorrect feature dimensions
+- runtime metrics
+- Prometheus-compatible metrics
 
-Tests can be executed locally with:
+Run the test suite locally with:
 
-`pytest -q`
+```bash
+pytest -q
+```
+
+Expected result:
+
+```text
+7 passed
+```
 
 ## GitHub Actions
 
-Continuous integration is configured in:
+The CI workflow is defined in:
 
 `.github/workflows/ci.yml`
 
-The workflow runs automatically for changes pushed to the `main` branch and for pull requests targeting `main`.
+The workflow runs automatically on pushes and pull requests to the main branch.
 
-## CI Pipeline
+The pipeline:
 
-Each workflow run performs the following sequence:
+```text
+Code Push
+   │
+   ▼
+GitHub Actions
+   │
+   ▼
+Install Dependencies
+   │
+   ▼
+Run pytest
+   │
+   ▼
+Build Docker Image
+   │
+   ▼
+Publish Image to GHCR
+```
 
-Code Change  
-↓  
-Repository Checkout  
-↓  
-Python Environment Setup  
-↓  
-Dependency Installation  
-↓  
-pytest Test Suite  
-↓  
-Docker Image Build Validation
+Container publishing occurs on successful pushes to the main branch.
 
-## Docker Build Validation
+## Container Registry
 
-After the automated tests pass, the workflow builds the inference Docker image.
+The resulting inference image is published to GitHub Container Registry:
 
-This verifies that changes to the application, dependencies, or container configuration do not prevent the service from being packaged successfully.
+`ghcr.io/hannasotolongo/enterprise-ai-inference:latest`
 
-## Current CI Scope
+The Kubernetes Deployment references this image and retrieves it from GHCR when creating or updating inference pods.
 
-The current pipeline provides continuous integration rather than continuous deployment.
+This workflow has been verified through a successful CI run and Kubernetes rollout.
 
-It validates application behavior and Docker image construction but does not automatically deploy the application to Kubernetes or AWS.
+## Current Scope
 
-Deployment automation can be added separately as the infrastructure evolves.
+The workflow provides continuous integration and automated container publishing.
+
+Deployment to Kubernetes is currently performed separately and is not presented as an automated continuous deployment pipeline.
