@@ -1,84 +1,72 @@
 # Infrastructure as Code
 
-The project includes Terraform configuration for defining cloud infrastructure for the AI inference service on AWS.
+## Overview
 
-Terraform files are located in:
+Terraform is used to define the AWS infrastructure foundation for the inference service.
 
-`terraform/`
+The configuration separates infrastructure definitions from application code and allows cloud resources to be managed through version-controlled configuration.
 
 ## Terraform Configuration
 
-The infrastructure is separated into:
+Terraform files are located in:
 
-- `main.tf` — provider and infrastructure resources
-- `variables.tf` — configurable infrastructure values
-- `outputs.tf` — infrastructure outputs
+```text
+terraform/
+├── main.tf
+├── variables.tf
+└── outputs.tf
+```
 
-## AWS Provider
+## AWS Resources
 
-The configuration uses the Terraform AWS provider.
+The current Terraform configuration defines:
 
-The AWS region is configurable through:
+- AWS provider configuration
+- EC2 compute instance
+- security group for inference traffic
+- configurable AWS region
+- configurable EC2 instance type
+- infrastructure outputs
 
-`aws_region`
+The security group permits traffic to the inference API on port `8000`.
 
-The current default region is:
+Direct public SSH access is not configured.
 
-`us-east-1`
+## Variables
 
-## Compute Infrastructure
+Infrastructure settings are configurable through Terraform variables, including:
 
-The configuration defines an Amazon EC2 instance as the compute foundation for the inference workload.
+- AWS region
+- EC2 instance type
 
-The instance type is configurable through:
+This allows infrastructure parameters to be changed without modifying the primary resource definitions.
 
-`instance_type`
+## Outputs
 
-The current default is:
-
-`t3.micro`
-
-An Amazon Linux 2023 AMI is selected dynamically rather than using a fixed AMI identifier.
-
-## Network Security
-
-A security group defines inbound and outbound network rules for the instance.
-
-The current configuration includes access for:
-
-- SSH
-- FastAPI inference traffic on port 8000
-
-The security configuration is intended for development and requires additional hardening before use in a production environment.
-
-## Terraform Outputs
-
-The configuration exposes infrastructure information including:
+Terraform exposes infrastructure information including:
 
 - EC2 instance ID
-- Public IP address
-- Security group ID
+- public IP address
+- security group ID
 
-## Intended Workflow
+## Validation
 
-Once Terraform tooling and AWS credentials are configured, the infrastructure can follow the standard workflow:
+The Terraform configuration has been successfully initialized, formatted, and validated with the Terraform CLI.
 
-`terraform init`
+Commands used:
 
-`terraform validate`
+```bash
+terraform init
+terraform fmt
+terraform validate
+```
 
-`terraform plan`
+The configuration passes Terraform validation.
 
-Infrastructure creation would then require an explicit:
+## Current Scope
 
-`terraform apply`
+The Terraform configuration defines an AWS compute and networking foundation but has **not been applied to AWS**.
 
-## Current Status
+The current project therefore demonstrates validated infrastructure-as-code configuration without claiming a live AWS deployment.
 
-The Terraform configuration has been written as the cloud infrastructure foundation for the project.
-
-It has not yet been validated with the Terraform CLI or applied to an AWS account.
-
-The current configuration therefore represents infrastructure-as-code development rather than a deployed AWS environment.
-
-Before deployment, the security rules should also be hardened and the Terraform configuration validated.
+A production architecture could extend this configuration with components such as load balancing, private networking, managed Kubernetes, centralized monitoring, and more restrictive network controls.
